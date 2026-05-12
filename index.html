@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interactive Todo UI</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css" />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+  </head>
+
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <div class="top-bar">
+        <i class="fa-solid fa-bars" id="menuBtn"></i>
+        <h2>Website todo</h2>
+      </div>
+
+      <!-- Todo Card -->
+      <div class="todo-card" id="todoCard">
+        <div class="task">
+          <input type="checkbox" />
+          <span>Styleguide creation</span>
+        </div>
+
+        <div class="task completed">
+          <input type="checkbox" checked />
+          <span>Send wireframes</span>
+
+          <button class="delete-btn">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        </div>
+
+        <div class="task">
+          <input type="checkbox" />
+          <span>Readability About page</span>
+        </div>
+
+        <div class="task">
+          <input type="checkbox" />
+          <span>Check color contrast</span>
+        </div>
+
+        <!-- Add Button -->
+        <button class="add-btn" id="addBtn">+ New task</button>
+      </div>
+    </div>
+
+    <script>
+      // Toggle completed task
+      document.addEventListener("change", function (e) {
+        if (e.target.type === "checkbox") {
+          const task = e.target.parentElement;
+
+          if (e.target.checked) {
+            task.classList.add("completed");
+          } else {
+            task.classList.remove("completed");
+          }
+        }
+      });
+
+      // Delete task
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".delete-btn")) {
+          e.target.closest(".task").remove();
+        }
+      });
+
+      // Add new task
+      const addBtn = document.getElementById("addBtn");
+      const todoCard = document.getElementById("todoCard");
+
+      addBtn.addEventListener("click", function () {
+        const taskText = prompt("Enter a new task");
+
+        if (taskText && taskText.trim() !== "") {
+          const newTask = document.createElement("div");
+
+          newTask.classList.add("task");
+
+          newTask.innerHTML = `
+          <input type="checkbox">
+          <span>${taskText}</span>
+
+          <button class="delete-btn">
+            <i class="fa-regular fa-trash-can"></i>
+          </button>
+        `;
+
+          todoCard.insertBefore(newTask, addBtn);
+        }
+      });
+
+      // Menu button
+      const menuBtn = document.getElementById("menuBtn");
+
+      menuBtn.addEventListener("click", function () {
+        alert("Menu button clicked!");
+      });
+    </script>
+  </body>
+</html>
